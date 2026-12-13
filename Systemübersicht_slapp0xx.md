@@ -137,8 +137,8 @@ Apache verwendet `/usr/sbin/httpd2-prefork`, PHP `/usr/bin/php` und PHP-FPM `/us
 
 | Anwendung / Zweck | Produktion: öffentlicher Einstieg | Qual: öffentlicher Einstieg | Physischer Anwendungspfad | Verarbeitung |
 | :--- | :--- | :--- | :--- | :--- |
-| **isalive**<br>Statischer Healthcheck | `https://webdwh.migros.net/isalive` | `https://webdwhq.migros.net/isalive` | `/opt/dwhweb/htdocs/isalive/index.html` | Apache, statisches HTML |
-| **CUNB**<br>Cumulus-Notbelegprogramm | `https://webdwh.migros.net/cunb/` | `https://webdwhq.migros.net/cunb/` | `/opt/dwhweb/htdocs/crm/cunb` | Apache → `cunb.sock` → PHP-FPM |
+| **isalive** – Statischer Healthcheck | `https://webdwh.migros.net/isalive` | `https://webdwhq.migros.net/isalive` | `/opt/dwhweb/htdocs/isalive/index.html` | Apache, statisches HTML |
+| **CUNB** – Cumulus-Notbelegprogramm | `https://webdwh.migros.net/cunb/` | `https://webdwhq.migros.net/cunb/` | `/opt/dwhweb/htdocs/crm/cunb` | Apache → `cunb.sock` → PHP-FPM |
 | **NAB**<br>Notbelegauskunft / Mitarbeiterpunkte | `https://webdwh.migros.net/nab/` | `https://webdwhq.migros.net/nabq/` | `/opt/dwhweb/htdocs/crm/nab` | Apache → `nab.sock` → PHP-FPM |
 | **ZMV**<br>Kontoversand / Datenfreigabe / Druck | `https://webdwh.migros.net/zmv/` | `https://webdwhq.migros.net/zmvq/` | `/opt/dwhweb/htdocs/crm/zmv` | Apache → `zmv.sock` → PHP-FPM |
 | **COM / getData**<br>Auswertung KundenFrequenz | `https://webdwh.migros.net/com/ws/getData.php` | `https://webdwhq.migros.net/web/ws/getData.php` | `/opt/dwhweb/htdocs/com/ws/getData.php` | Apache → `com.sock` → PHP-FPM |
@@ -393,6 +393,7 @@ curl --fail --silent --show-error --cacert /opt/dwh/etc/web-services/tls/f5-back
 ```
 
 **Vorgehen beim Testen:**
+
 1. Umgebung und Anwendung auswählen; für gezielten Servertest Tunnel starten und Terminal offen lassen.
 2. Öffentliche Zertifikatskopie des gewählten Servers als Vertrauensanker verwenden (siehe [Abschnitt 14](#14-zertifikate-und-vertrauensanker)).
 3. Healthcheck aufrufen (`HTTP 200` prüfen), anschliessend Anwendung mit passender URL öffnen.
@@ -670,6 +671,7 @@ Alle inventarisierten Pools verwenden `pm=ondemand`, `pm.max_children=2` und Uni
 | **Log** | `log/runtime.log`, begrenzt und mit Rotation; keine Query-, Auth- oder Boninhalte |
 
 **Qual-Tlog-Konfiguration auf `migzm922`:**
+
 * **Runtime-Environment:** `/opt/dwh/etc/tlog/qual-backend.env` (`admindwh:mdd` / `0600`)
 * **Systemd-Anbindung:** `/etc/systemd/system/dwh-tomcat-main.service.d/tlog-https.conf` (`root:root` / `0644`)
 * **Java-Truststore:** `/opt/dwh/etc/tlog/tls/qual-migzm773-20261202/truststore.p12` (PKCS12, 124 Zertifikate inkl. `migzm773`)
