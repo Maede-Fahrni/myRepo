@@ -36,16 +36,18 @@ flowchart LR
 flowchart LR
     A(Anwendung) ~~~ B(Konfiguation) ~~~ C(Anwendung2) ~~~ D(Konfiguation2)
 
-    click A "<a id="start"></a>" _blank
+    click A href "#start" "Start anzeigen anzeigen" _self
     click B "https://github.com/skoblenick/skoblenick/blob/main/README.md" _blank
     click C "https://example.com/anwendung2"
     click D "https://example.com/konfiguration2"
 
 ```
+[Zum Start](#start)
 
 Das ist ein Fliesstext. Er ergibt keinen Sinn. Dennoch dient er dem Auffüllen von Zeilen mit Text. Das ist ein Fliesstext. Er ergibt keinen Sinn. Dennoch dient er dem Auffüllen von Zeilen mit Text. Das ist ein Fliesstext. Er ergibt keinen Sinn. Dennoch dient er dem Auffüllen von Zeilen mit Text. Das ist ein Fliesstext. Er ergibt keinen Sinn. Dennoch dient er dem Auffüllen von Zeilen mit Text. Das ist ein Fliesstext. Er ergibt keinen Sinn. Dennoch dient er dem Auffüllen von Zeilen mit Text. Das ist ein Fliesstext. Er ergibt keinen Sinn. Dennoch dient er dem Auffüllen von Zeilen mit Text. Das ist ein Fliesstext. Er ergibt keinen Sinn. Dennoch dient er dem Auffüllen von Zeilen mit Text. Das ist ein Fliesstext. Er ergibt keinen Sinn. Dennoch dient er dem Auffüllen von Zeilen mit Text. Das ist ein Fliesstext. Er ergibt keinen Sinn. Dennoch dient er dem Auffüllen von Zeilen mit Text. Das ist ein Fliesstext. Er ergibt keinen Sinn. Dennoch dient er dem Auffüllen von Zeilen mit Text. Das ist ein Fliesstext. Er ergibt keinen Sinn. Dennoch dient er dem Auffüllen von Zeilen mit Text. Das ist ein Fliesstext. Er ergibt keinen Sinn. Dennoch dient er dem Auffüllen von Zeilen mit Text. Das ist ein Fliesstext. Er ergibt keinen Sinn. Dennoch dient er dem Auffüllen von Zeilen mit Text. Das ist ein Fliesstext. Er ergibt keinen Sinn. Dennoch dient er dem Auffüllen von Zeilen mit Text. Das ist ein Fliesstext. Er ergibt keinen Sinn. Dennoch dient er dem Auffüllen von Zeilen mit Text. Das ist ein Fliesstext. Er ergibt keinen Sinn. Dennoch dient er dem Auffüllen von Zeilen mit Text. Das ist ein Fliesstext. Er ergibt keinen Sinn. Dennoch dient er dem Auffüllen von Zeilen mit Text. Das ist ein Fliesstext. Er ergibt keinen Sinn. Dennoch dient er dem Auffüllen von Zeilen mit Text. Das ist ein Fliesstext. Er ergibt keinen Sinn. Dennoch dient er dem Auffüllen von Zeilen mit Text. Das ist ein Fliesstext. Er ergibt keinen Sinn. Dennoch dient er dem Auffüllen von Zeilen mit Text. Das ist ein Fliesstext. Er ergibt keinen Sinn. Dennoch dient er dem Auffüllen von Zeilen mit Text.
 
 <a id="start"></a>
-## Der Start
+
+## Start
 
 bla bla
