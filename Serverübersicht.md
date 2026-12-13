@@ -30,13 +30,14 @@ Einführung, Betriebsübersicht und Referenz · Basisstand 17.11.2026 · Qual-Bo
 
 Diese zentrale Setup-Referenz beschreibt die DWH-Webservices in Produktion auf slapp053/slapp072 und in Qual auf migzm922. Sie dient zum Auffinden von Anwendungen und Konfigurationen sowie zur Diagnose und Administration. Die Tabellen unterscheiden Produktion, Qual und einzelne Server. Stand: 17. November 2026. Basisinventar vom 9. November; produktive Tlog-Kontextweiterleitung und öffentliche Antworten am 10. November geprüft. KUF ist zusätzlich über Wsdwh auf beiden Slapps erreichbar. NAB-Suchbereiche, Anmeldediagnose und Konfigurationsrechte beider Slapps wurden am 17. November abgeglichen und geprüft. Qual-HTTPS wurde am 9. November aktiviert und anschliessend geprüft.
 
+
 ### Einstieg für neue Mitarbeitende
 
-1.  Die gewünschte Umgebung bestimmen: Produktion besteht aus slapp053 und slapp072, Qual aus migzm922.
-2.  In [Abschnitt 4](#anwendungen) die Anwendung mit öffentlicher URL, Verzeichnis und Verarbeitung finden.
-3.  Mit der Architekturübersicht in [Abschnitt 3](#architektur) den Weg über Apache, PHP-FPM oder Tomcat nachvollziehen.
-4.  Den [Testablauf in Abschnitt 6](#zugriff) verwenden: SSH-Tunnel, Healthcheck, Loginseite und fachlicher Test für die gewählte Umgebung.
-5.  Für Einstellungen und Fehlerdiagnose [Abschnitt 9](#konfiguration) und [Abschnitt 15](#logs) öffnen. Noch offene Abnahmen stehen in [Abschnitt 16](#status).
+1. Die gewünschte Umgebung bestimmen: Produktion besteht aus slapp053 und slapp072, Qual aus migzm922.
+2. In [Abschnitt 4](#anwendungen) die Anwendung mit öffentlicher URL, Verzeichnis und Verarbeitung finden.
+3. Mit der Architekturübersicht in [Abschnitt 3](#architektur) den Weg über Apache, PHP-FPM oder Tomcat nachvollziehen.
+4. Den [Testablauf in Abschnitt 6](#zugriff) verwenden: SSH-Tunnel, Healthcheck, Loginseite und fachlicher Test für die gewählte Umgebung.
+5. Für Einstellungen und Fehlerdiagnose [Abschnitt 9](#konfiguration) und [Abschnitt 15](#logs) öffnen. Noch offene Abnahmen stehen in [Abschnitt 16](#status).
 
 | Merkmal | slapp053 | slapp072 | migzm922 |
 | --- | --- | --- | --- |
@@ -158,18 +159,18 @@ Sessions, CUNB-PIN-Zustände und Exporte sind hostlokal. Bei der Verwaltung der 
 
 | Anwendung / Zweck | Produktion: öffentlicher Einstieg | Qual: öffentlicher Einstieg | Physischer Anwendungspfad | Verarbeitung |
 | --- | --- | --- | --- | --- |
-| isalive <br> Statischer Healthcheck | https://webdwh.migros.net/isalive | https://webdwhq.migros.net/isalive | /opt/dwhweb/htdocs/isalive/index.html | Apache, statisches HTML |
-| CUNB <br> Cumulus-Notbelegprogramm | https://webdwh.migros.net/cunb/ | https://webdwhq.migros.net/cunb/ | /opt/dwhweb/htdocs/crm/cunb | Apache → cunb.sock → PHP-FPM |
-| NAB <br> Notbelegauskunft / Mitarbeiterpunkte | https://webdwh.migros.net/nab/ | https://webdwhq.migros.net/nabq/ | /opt/dwhweb/htdocs/crm/nab | Apache → nab.sock → PHP-FPM |
-| ZMV <br> Kontoversand / Datenfreigabe / Druck | https://webdwh.migros.net/zmv/ | https://webdwhq.migros.net/zmvq/ | /opt/dwhweb/htdocs/crm/zmv | Apache → zmv.sock → PHP-FPM |
-| COM / getData <br> Auswertung KundenFrequenz | https://webdwh.migros.net/com/ws/getData.php | https://webdwhq.migros.net/web/ws/getData.php | /opt/dwhweb/htdocs/com/ws/getData.php | Apache → com.sock → PHP-FPM |
-| KUF <br> Kassenumsätze und Kundenfrequenzen | https://webdwh.migros.net/KUF/ | https://webdwhq.migros.net/KUF-EDU/ | /opt/dwh/software/m10_apache-tomcat-7.0.27/webapps/{KUF \| KUF-EDU} | Apache → AJP 17027 → Tomcat → MySQL/TLS |
-| Tlog <br> Kundenbon abrufen | https://wsdwh.migros.net:8080/ws-tlog-v4/getKundenBon | https://wsdwhq.migros.net:8080/wsq-tlog-v4/getKundenBon | /opt/dwh/software/m10_apache-tomcat-7.0.27/webapps/{ws-tlog-v4 \| wsq-tlog-v4} | Apache → AJP 17027 → Tomcat → SOAP/HTTPS |
+| isalive <br> Statischer Healthcheck | <https://webdwh.migros.net/isalive> | <https://webdwhq.migros.net/isalive> | /opt/dwhweb/htdocs/isalive/index.html | Apache, statisches HTML |
+| CUNB <br> Cumulus-Notbelegprogramm | <https://webdwh.migros.net/cunb/> | <https://webdwhq.migros.net/cunb/> | /opt/dwhweb/htdocs/crm/cunb | Apache → cunb.sock → PHP-FPM |
+| NAB <br> Notbelegauskunft / Mitarbeiterpunkte | <https://webdwh.migros.net/nab/> | <https://webdwhq.migros.net/nabq/> | /opt/dwhweb/htdocs/crm/nab | Apache → nab.sock → PHP-FPM |
+| ZMV <br> Kontoversand / Datenfreigabe / Druck | <https://webdwh.migros.net/zmv/> | <https://webdwhq.migros.net/zmvq/> | /opt/dwhweb/htdocs/crm/zmv | Apache → zmv.sock → PHP-FPM |
+| COM / getData <br> Auswertung KundenFrequenz | <https://webdwh.migros.net/com/ws/getData.php> | <https://webdwhq.migros.net/web/ws/getData.php> | /opt/dwhweb/htdocs/com/ws/getData.php | Apache → com.sock → PHP-FPM |
+| KUF <br> Kassenumsätze und Kundenfrequenzen | <https://webdwh.migros.net/KUF/> | <https://webdwhq.migros.net/KUF-EDU/> | /opt/dwh/software/m10_apache-tomcat-7.0.27/webapps/{KUF \| KUF-EDU} | Apache → AJP 17027 → Tomcat → MySQL/TLS |
+| Tlog <br> Kundenbon abrufen | <https://wsdwh.migros.net:8080/ws-tlog-v4/getKundenBon> | <https://wsdwhq.migros.net:8080/wsq-tlog-v4/getKundenBon> | /opt/dwh/software/m10_apache-tomcat-7.0.27/webapps/{ws-tlog-v4 \| wsq-tlog-v4} | Apache → AJP 17027 → Tomcat → SOAP/HTTPS |
 
 | Produktive Weiterleitung | Öffentlicher Einstieg | Ziel | Apache-Konfiguration |
 | --- | --- | --- | --- |
-| DWH short_news | https://webdwh.migros.net/dwh/short_news.php | https://coredata.migros.net/ccqs/mddstatusmeldung/show | /opt/dwh/software/apache/web/prod/conf/extra/applications.conf |
-| Tlogprod / ARTS | https://artsweb.migros.net/tlogprod/ | https://wsdwh.migros.net:8080/ws-tlog-v4/getKundenBon | /opt/dwh/software/apache/web/prod/conf/extra/arts.conf (HTTPS 2510) <br> .../extra/applications.conf (zusätzlicher Zugang über HTTPS 2310) |
+| DWH short_news | <https://webdwh.migros.net/dwh/short_news.php> | <https://coredata.migros.net/ccqs/mddstatusmeldung/show> | /opt/dwh/software/apache/web/prod/conf/extra/applications.conf |
+| Tlogprod / ARTS | <https://artsweb.migros.net/tlogprod/> | <https://wsdwh.migros.net:8080/ws-tlog-v4/getKundenBon> | /opt/dwh/software/apache/web/prod/conf/extra/arts.conf (HTTPS 2510) <br> .../extra/applications.conf (zusätzlicher Zugang über HTTPS 2310) |
 
 DWH short_news ist eine Apache-Weiterleitung mit HTTP 302 für exakt /dwh/short_news.php. Sie benötigt keine PHP-Datei oder eigene Anwendung. GET und HEAD über HTTPS 2310 sind für den F5 und den exakten lokalen Loopback zugelassen; Queryparameter werden nicht an Coredata weitergegeben. Die übrigen /dwh-Pfade sind nicht bereitgestellt.
 
@@ -177,11 +178,11 @@ Tlogprod ist auf beiden Slapps als Apache-Weiterleitung mit HTTP 302 für /tlogp
 
 > Für artsweb.migros.net muss der zuständige F5-Pool mit Server-SSL auf slapp053 (146.67.40.52:2510) und slapp072 (146.67.40.57:2510) zeigen. Das öffentliche Frontend bleibt HTTPS 443. Port 2510 entspricht der historischen ARTS-Zuordnung; auf den Slapps verwendet er ausschliesslich HTTPS. Die serverseitige Einrichtung ist abgeschlossen; die Umstellung des ARTS-F5-Pools ist separat erforderlich. Healthcheck: HTTPS 2510 /isalive mit HTTP 200.
 
-Die Webdwh-Adressen verwenden standardmässig HTTPS 443. Wsdwh verwendet öffentlich HTTPS 8080, intern zum Apache jedoch HTTPS 2280. Zusätzlich steht https://wsdwh.migros.net:8080/isalive/ als Healthcheck bereit. Port 8080 am F5 ist kein Tomcat-Port auf den Slapp-Servern.
+Die Webdwh-Adressen verwenden standardmässig HTTPS 443. Wsdwh verwendet öffentlich HTTPS 8080, intern zum Apache jedoch HTTPS 2280. Zusätzlich steht <https://wsdwh.migros.net:8080/isalive/> als Healthcheck bereit. Port 8080 am F5 ist kein Tomcat-Port auf den Slapp-Servern.
 
 | Zusätzliche KUF-Adresse | slapp053 | slapp072 | Verarbeitung |
 | --- | --- | --- | --- |
-| https://wsdwh.migros.net:8080/KUF | Aktiv: /KUF → HTTP 308 nach /KUF/; Index und Login liefern HTTP 200. | Aktiv: /KUF → HTTP 308 nach /KUF/; Index und Login liefern HTTP 200. | F5 HTTPS 8080 → Apache HTTPS 2280 → AJP 127.0.0.1:17027 → vorhandene Anwendung KUF. |
+| <https://wsdwh.migros.net:8080/KUF> | Aktiv: /KUF → HTTP 308 nach /KUF/; Index und Login liefern HTTP 200. | Aktiv: /KUF → HTTP 308 nach /KUF/; Index und Login liefern HTTP 200. | F5 HTTPS 8080 → Apache HTTPS 2280 → AJP 127.0.0.1:17027 → vorhandene Anwendung KUF. |
 
 KUF ist über Webdwh und zusätzlich über Wsdwh auf beiden Produktionsservern eingerichtet. Konfiguration der zusätzlichen Route: /opt/dwh/software/apache/conf/extra/httpd-vhosts.conf. Der KUF-Anwendungscode und das Datenbankziel sind bei beiden Zugriffswegen identisch. Stamm- und Loginseite der Wsdwh-Adresse wurden am 17.11.2026 öffentlich mit gültiger TLS-Prüfung erfolgreich aufgerufen.
 
@@ -189,19 +190,19 @@ Apache leitet auf beiden Produktionsservern den vollständigen Kontext /ws-tlog-
 
 | Produktive Tlog-Route | Erwartete Antwort | Verwendung |
 | --- | --- | --- |
-| https://wsdwh.migros.net:8080/ws-tlog-v4 | HTTP 302 nach /ws-tlog-v4/ | Tomcat-Kontextweiterleitung; keine eigene Startseite |
-| https://wsdwh.migros.net:8080/ws-tlog-v4/ | HTTP 404 | Tomcat-Antwort, da kein Index bereitgestellt ist; kein Healthcheck |
-| https://wsdwh.migros.net:8080/ws-tlog-v4/getKundenBon | HTTP 400 ohne Pflichtparameter | Fachlicher Servlet-Endpunkt |
-| https://wsdwh.migros.net:8080/isalive/ | HTTP 200 | F5-Healthcheck |
+| <https://wsdwh.migros.net:8080/ws-tlog-v4> | HTTP 302 nach /ws-tlog-v4/ | Tomcat-Kontextweiterleitung; keine eigene Startseite |
+| <https://wsdwh.migros.net:8080/ws-tlog-v4/> | HTTP 404 | Tomcat-Antwort, da kein Index bereitgestellt ist; kein Healthcheck |
+| <https://wsdwh.migros.net:8080/ws-tlog-v4/getKundenBon> | HTTP 400 ohne Pflichtparameter | Fachlicher Servlet-Endpunkt |
+| <https://wsdwh.migros.net:8080/isalive/> | HTTP 200 | F5-Healthcheck |
 
 Auf migzm922 leitet die gemeinsame Datei /opt/dwh/software/apache/web/qual/conf/extra/tlog.conf den vollständigen Kontext /wsq-tlog-v4 an ajp://127.0.0.1:17027/wsq-tlog-v4 weiter. Beide Apache-Instanzen binden diese Datei ein. Der bestehende AJP-Port 17027, das interne Secret sowie HTTPS 2280/2311 bleiben die Grundlage. GET, HEAD und POST sind für Loopback und das F5-Netz erlaubt; private Implementierungsdateien bleiben gesperrt.
 
 | Qual-Tlog-Route | Erwartete Antwort | Verwendung |
 | --- | --- | --- |
-| https://wsdwhq.migros.net:8080/wsq-tlog-v4 | HTTP 302 nach /wsq-tlog-v4/ | Tomcat-Kontextweiterleitung |
-| https://wsdwhq.migros.net:8080/wsq-tlog-v4/ | HTTP 404 | Keine Kontextstartseite; kein Healthcheck |
-| https://wsdwhq.migros.net:8080/wsq-tlog-v4/getKundenBon | HTTP 400 ohne Pflichtparameter | Servlet erreichbar; fachliches Qual-Backend separat konfigurieren |
-| https://wsdwhq.migros.net:8080/isalive/ | HTTP 200 | Healthcheck |
+| <https://wsdwhq.migros.net:8080/wsq-tlog-v4> | HTTP 302 nach /wsq-tlog-v4/ | Tomcat-Kontextweiterleitung |
+| <https://wsdwhq.migros.net:8080/wsq-tlog-v4/> | HTTP 404 | Keine Kontextstartseite; kein Healthcheck |
+| <https://wsdwhq.migros.net:8080/wsq-tlog-v4/getKundenBon> | HTTP 400 ohne Pflichtparameter | Servlet erreichbar; fachliches Qual-Backend separat konfigurieren |
+| <https://wsdwhq.migros.net:8080/isalive/> | HTTP 200 | Healthcheck |
 
 NAB/ZMV starten über index.php im jeweiligen Verzeichnis. Die Qual-URLs /nabq/ und /zmvq/ werden durch Apache-Aliase auf crm/nab und crm/zmv abgebildet. getData liegt physisch immer unter com/ws, in Qual lautet die Route /web/ws/getData.php. Alias und Symlink sind unterschiedliche Zuordnungen.
 
@@ -301,7 +302,7 @@ Die Tunnel auf dem Arbeitsplatz in getrennten Terminals öffnen. Die angegebenen
       -L 127.0.0.1:7028:127.0.0.1:7027 \
       admindwh@slapp072.dc.migros.ch
 
-Für beide Produktionsserver je ein Terminal geöffnet lassen. CUNB auf slapp053 unter https://localhost:8443/cunb/ öffnen, auf slapp072 unter https://localhost:8444/cunb/. Bei ssh -N bleibt der Tunnel üblicherweise ohne weitere Ausgabe aktiv.
+Für beide Produktionsserver je ein Terminal geöffnet lassen. CUNB auf slapp053 unter <https://localhost:8443/cunb/> öffnen, auf slapp072 unter <https://localhost:8444/cunb/>. Bei ssh -N bleibt der Tunnel üblicherweise ohne weitere Ausgabe aktiv.
 
 <a id="qual-ssh-direkt"></a>
 
@@ -352,20 +353,20 @@ Der einfache Tunnel genügt für die Qual-Webanwendungen in der folgenden URL-Ta
 
 | Anwendung: Arbeitsplatz-Tunnel | slapp053 | slapp072 | migzm922 |
 | --- | --- | --- | --- |
-| isalive | https://localhost:8443/isalive | https://localhost:8444/isalive | https://localhost:2312/isalive |
-| CUNB | https://localhost:8443/cunb/ | https://localhost:8444/cunb/ | https://localhost:2312/cunb/ |
-| NAB | https://localhost:8443/nab/ | https://localhost:8444/nab/ | https://localhost:2312/nabq/ |
-| ZMV | https://localhost:8443/zmv/ | https://localhost:8444/zmv/ | https://localhost:2312/zmvq/ |
-| COM / getData | https://localhost:8443/com/ws/getData.php | https://localhost:8444/com/ws/getData.php | https://localhost:2312/web/ws/getData.php |
-| KUF | https://localhost:8443/KUF/ | https://localhost:8444/KUF/ | https://localhost:2312/KUF-EDU/ |
-| Tlog | https://localhost:8443/ws-tlog-v4/getKundenBon | https://localhost:8444/ws-tlog-v4/getKundenBon | https://localhost:2312/wsq-tlog-v4/getKundenBon |
+| isalive | <https://localhost:8443/isalive> | <https://localhost:8444/isalive> | <https://localhost:2312/isalive> |
+| CUNB | <https://localhost:8443/cunb/> | <https://localhost:8444/cunb/> | <https://localhost:2312/cunb/> |
+| NAB | <https://localhost:8443/nab/> | <https://localhost:8444/nab/> | <https://localhost:2312/nabq/> |
+| ZMV | <https://localhost:8443/zmv/> | <https://localhost:8444/zmv/> | <https://localhost:2312/zmvq/> |
+| COM / getData | <https://localhost:8443/com/ws/getData.php> | <https://localhost:8444/com/ws/getData.php> | <https://localhost:2312/web/ws/getData.php> |
+| KUF | <https://localhost:8443/KUF/> | <https://localhost:8444/KUF/> | <https://localhost:2312/KUF-EDU/> |
+| Tlog | <https://localhost:8443/ws-tlog-v4/getKundenBon> | <https://localhost:8444/ws-tlog-v4/getKundenBon> | <https://localhost:2312/wsq-tlog-v4/getKundenBon> |
 
 | Zusätzlicher Diagnoseweg | slapp053 | slapp072 | migzm922 |
 | --- | --- | --- | --- |
-| Zentraler Apache / isalive | https://localhost:8445/isalive/ | https://localhost:8446/isalive/ | https://localhost:2282/isalive/ |
-| Zentraler Apache / Tlog | https://localhost:8445/ws-tlog-v4/getKundenBon | https://localhost:8446/ws-tlog-v4/getKundenBon | https://localhost:2282/wsq-tlog-v4/getKundenBon |
-| Tomcat / KUF | https://localhost:7027/KUF/login.jsf | https://localhost:7028/KUF/login.jsf | http://localhost:7029/KUF-EDU/login.jsf |
-| Tomcat / Tlog | https://localhost:7027/ws-tlog-v4/getKundenBon | https://localhost:7028/ws-tlog-v4/getKundenBon | http://localhost:7029/wsq-tlog-v4/getKundenBon |
+| Zentraler Apache / isalive | <https://localhost:8445/isalive/> | <https://localhost:8446/isalive/> | <https://localhost:2282/isalive/> |
+| Zentraler Apache / Tlog | <https://localhost:8445/ws-tlog-v4/getKundenBon> | <https://localhost:8446/ws-tlog-v4/getKundenBon> | <https://localhost:2282/wsq-tlog-v4/getKundenBon> |
+| Tomcat / KUF | <https://localhost:7027/KUF/login.jsf> | <https://localhost:7028/KUF/login.jsf> | <http://localhost:7029/KUF-EDU/login.jsf> |
+| Tomcat / Tlog | <https://localhost:7027/ws-tlog-v4/getKundenBon> | <https://localhost:7028/ws-tlog-v4/getKundenBon> | <http://localhost:7029/wsq-tlog-v4/getKundenBon> |
 
 <a id="testablauf"></a>
 
@@ -373,9 +374,9 @@ Der einfache Tunnel genügt für die Qual-Webanwendungen in der folgenden URL-Ta
 
 | Tlogprod-Weiterleitung testen | URL | Erwartung |
 | --- | --- | --- |
-| slapp053 mit bestehendem Web-Tunnel | https://localhost:8443/tlogprod/ | HTTP 302 zum öffentlichen getKundenBon-Endpunkt; GET-Parameter unverändert. |
-| slapp072 mit bestehendem Web-Tunnel | https://localhost:8444/tlogprod/ | Gleiches Weiterleitungsverhalten wie slapp053. |
-| Öffentlicher Webdwh-Zugang | https://webdwh.migros.net/tlogprod/ | HTTP 302; öffentlich am 17.11.2026 mit TLS-Prüfung bestätigt. |
+| slapp053 mit bestehendem Web-Tunnel | <https://localhost:8443/tlogprod/> | HTTP 302 zum öffentlichen getKundenBon-Endpunkt; GET-Parameter unverändert. |
+| slapp072 mit bestehendem Web-Tunnel | <https://localhost:8444/tlogprod/> | Gleiches Weiterleitungsverhalten wie slapp053. |
+| Öffentlicher Webdwh-Zugang | <https://webdwh.migros.net/tlogprod/> | HTTP 302; öffentlich am 17.11.2026 mit TLS-Prüfung bestätigt. |
 
 #### Tlogprod: Weiterleitung direkt auf einem Slapp prüfen
 
@@ -386,11 +387,11 @@ Der einfache Tunnel genügt für die Qual-Webanwendungen in der folgenden URL-Ta
 
 Der HEAD-Test folgt der Weiterleitung nicht und benötigt keine Zugangsdaten. Ohne -L ist HTTP 302 das erwartete Ergebnis. Ein Browser folgt der Weiterleitung zum öffentlichen Wsdwh-Endpunkt; der fachliche Bonabruf erfolgt danach über F5 und ist kein gezielter Test des ursprünglich per SSH gewählten Servers. Der ARTS-F5-Pool muss die Slapps über HTTPS 2510 ansprechen. Port 2510 ist nur an die Server-IP gebunden und nur für das F5-Netz freigegeben; ein SSH-Tunnel auf 127.0.0.1:2510 funktioniert daher nicht. Lokale Weiterleitungstests verwenden weiterhin den zusätzlichen Zugang auf HTTPS 2310.
 
-1.  Umgebung und Anwendung auswählen. Für einen gezielten Servertest den passenden Tunnel starten und das Terminal geöffnet lassen.
-2.  Die öffentliche Zertifikatskopie des gewählten Servers auf dem Arbeitsplatz als Vertrauensanker verwenden; siehe [Abschnitt 14](#tls). Die Beispiele gehen von den Zertifikatsdateien im Projektverzeichnis aus.
-3.  Den Healthcheck aufrufen und HTTP 200 prüfen. Anschliessend die Anwendung mit der passenden URL aus der Tabelle öffnen.
-4.  Das Login mit einem freigegebenen Konto der gewählten Umgebung prüfen. Für CUNB gehören PIN-Mail und Anmeldung zum fachlichen Test; für NAB/ZMV die Anmeldung und Berechtigung; für KUF Login und der vereinbarte Erfassungsfall. Für Buchungen, Datenfreigaben und Mailtests die vereinbarten Testfälle verwenden.
-5.  Das Ergebnis mit Umgebung, Server, URL, Uhrzeit und Status dokumentieren. Fehler mit den Logs in [Abschnitt 15](#logs) abgleichen; nach dem Test den Tunnel mit Ctrl+C beenden.
+1. Umgebung und Anwendung auswählen. Für einen gezielten Servertest den passenden Tunnel starten und das Terminal geöffnet lassen.
+2. Die öffentliche Zertifikatskopie des gewählten Servers auf dem Arbeitsplatz als Vertrauensanker verwenden; siehe [Abschnitt 14](#tls). Die Beispiele gehen von den Zertifikatsdateien im Projektverzeichnis aus.
+3. Den Healthcheck aufrufen und HTTP 200 prüfen. Anschliessend die Anwendung mit der passenden URL aus der Tabelle öffnen.
+4. Das Login mit einem freigegebenen Konto der gewählten Umgebung prüfen. Für CUNB gehören PIN-Mail und Anmeldung zum fachlichen Test; für NAB/ZMV die Anmeldung und Berechtigung; für KUF Login und der vereinbarte Erfassungsfall. Für Buchungen, Datenfreigaben und Mailtests die vereinbarten Testfälle verwenden.
+5. Das Ergebnis mit Umgebung, Server, URL, Uhrzeit und Status dokumentieren. Fehler mit den Logs in [Abschnitt 15](#logs) abgleichen; nach dem Test den Tunnel mit Ctrl+C beenden.
 
 #### Produktion: HTTPS-Healthchecks über die Arbeitsplatz-Tunnel
 
@@ -431,7 +432,7 @@ Die Tlog-Kontextseite mit abschliessendem Slash hat keine Startseite und liefert
 | Loginseite erreichbar, Anmeldung scheitert | Konto, Passwort und anwendungsspezifische Berechtigung prüfen; bei NAB die differenzierten Authentisierungslogs verwenden. |
 | HTTP 502/503 oder Datenbank-Fehlermeldung | Backendkonfiguration, Dienstzustände und Anwendungslogs prüfen. Offene Qual-Backendzuordnungen stehen in Abschnitt 16. |
 
-localhost in diesen Tabellen bezeichnet den Arbeitsplatz mit laufendem Tunnel. Direkt auf einem Slapp-Server lautet der verifizierte Healthcheck https://127.0.0.1:2310/isalive. Für HTTPS-Tunneltests wird das öffentliche Zertifikat des jeweils angesprochenen Servers als Vertrauensanker benötigt; für Qual das migzm922-Zertifikat. Der private Schlüssel bleibt auf dem Server.
+localhost in diesen Tabellen bezeichnet den Arbeitsplatz mit laufendem Tunnel. Direkt auf einem Slapp-Server lautet der verifizierte Healthcheck <https://127.0.0.1:2310/isalive>. Für HTTPS-Tunneltests wird das öffentliche Zertifikat des jeweils angesprochenen Servers als Vertrauensanker benötigt; für Qual das migzm922-Zertifikat. Der private Schlüssel bleibt auf dem Server.
 
     curl --fail --silent --show-error --cacert /opt/dwh/etc/web-services/tls/f5-backend/cert.pem https://127.0.0.1:2310/isalive
 
@@ -775,7 +776,7 @@ CUNB, NAB, ZMV und getData verwenden eigene PHP-FPM-Pools. Der Pool web dient de
 | database_writes_enabled | aktiv | aktiv | aktiv |
 | db_username | crmmgb_loader | crmmgb_loader | crmx5_loader |
 | mail_enabled | aktiv | aktiv | aktiv |
-| mail_from | support.cccrm@mgb.ch | support.cccrm@mgb.ch | support.cccrm@mgb.ch |
+| mail_from | <support.cccrm@mgb.ch> | <support.cccrm@mgb.ch> | <support.cccrm@mgb.ch> |
 | odbc_dsn | dbp | dbp | dbp |
 | receipts_table | crmmgb_proddb.CumulusNotbeleg | crmmgb_proddb.CumulusNotbeleg | crmx5_proddb.CumulusNotbeleg |
 | sftp_enabled | inaktiv | inaktiv | inaktiv |
@@ -807,9 +808,9 @@ CUNB, NAB, ZMV und getData verwenden eigene PHP-FPM-Pools. Der Pool web dient de
 | COM: Einstellung | slapp053 | slapp072 | migzm922 |
 | --- | --- | --- | --- |
 | database.odbc_dsn | dbp | dbp | QUAL_UNCONFIGURED |
-| database.odbc_login | TBIMGB_ADMINDWH | TBIMGB_ADMINDWH |  |
-| database.proddb | TBImgb_ProdDB | TBImgb_ProdDB |  |
-| database.viewdb | CRMx5_ProdDB | CRMx5_ProdDB |  |
+| database.odbc_login | TBIMGB_ADMINDWH | TBIMGB_ADMINDWH | |
+| database.proddb | TBImgb_ProdDB | TBImgb_ProdDB | |
+| database.viewdb | CRMx5_ProdDB | CRMx5_ProdDB | |
 
 NAB/ZMV führen die Zeichenkonvertierung passend zum bisherigen HTML-Ausgabeformat durch; Teradata-ODBC liest UTF8. getData behält bewusst text/html mit ISO-8859-1 und XML-Inhalt bei. Encoding und Content-Type nicht unabhängig voneinander ändern, da bestehende Konsumenten diese Ausgabe erwarten.
 
@@ -826,7 +827,7 @@ NAB/ZMV führen die Zeichenkonvertierung passend zum bisherigen HTML-Ausgabeform
 | getData | TBImgb_ProdDB <br> CRMx5_ProdDB <br> Konto: TBIMGB_ADMINDWH | TBImgb_ProdDB <br> CRMx5_ProdDB <br> Konto: TBIMGB_ADMINDWH | Qual-Zuordnung offen; keine DB-Credentials aktiviert |
 | KUF / MySQL | migzm87d.migros.ch:3306 <br> DB: kundenumsatz <br> Konto: kufprod_loader <br> sslMode=VERIFY_IDENTITY | migzm87d.migros.ch:3306 <br> DB: kundenumsatz <br> Konto: kufprod_loader <br> sslMode=VERIFY_IDENTITY | migzm88d.migros.ch:3306 <br> DB: kundenumsatzedu <br> Konto: kufedu_loader <br> sslMode=VERIFY_IDENTITY |
 | NAB/ZMV LDAP | ldaps://dc.corp.ads.migros.ch:636 | ldaps://dc.corp.ads.migros.ch:636 | ldaps://dc.corp.ads.migros.ch:636 |
-| Tlog / SOAP | https://migzm772.dc.migros.ch:8443/DocumentService2009 | https://migzm772.dc.migros.ch:8443/DocumentService2009 | https://migzm773.dc.migros.ch:8443/DocumentService2009 <br> HTTPS-Anbindung und Java-Vertrauensanker aktiv |
+| Tlog / SOAP | <https://migzm772.dc.migros.ch:8443/DocumentService2009> | <https://migzm772.dc.migros.ch:8443/DocumentService2009> | <https://migzm773.dc.migros.ch:8443/DocumentService2009> <br> HTTPS-Anbindung und Java-Vertrauensanker aktiv |
 
 Die Qual-Datenbanken werden anhand der Anwendungskonfiguration gewählt: CUNB verwendet x5, NAB/ZMV x6 und KUF kundenumsatzedu auf migzm88d. Der gemeinsame Teradata-Hostname allein bestimmt nicht die Umgebung. LDAP verwendet LDAPS 636 und die anwendungseigenen CA-Dateien.
 
@@ -851,8 +852,8 @@ flowchart TD
 | Qual-Bonbackend auf migzm773 | Betriebsangabe |
 | --- | --- |
 | Hostname / IP | migzm773.dc.migros.ch / 164.14.222.173 |
-| SOAP-Endpoint | https://migzm773.dc.migros.ch:8443/DocumentService2009 |
-| WSDL | https://migzm773.dc.migros.ch:8443/DocumentService2009?wsdl |
+| SOAP-Endpoint | <https://migzm773.dc.migros.ch:8443/DocumentService2009> |
+| WSDL | <https://migzm773.dc.migros.ch:8443/DocumentService2009?wsdl> |
 | Verarbeitung | HAProxy beendet TLS; feste Weiterleitung an 127.0.0.1:8680 auf demselben Server |
 | Quell-IP-Freigabe | migzm922: 146.67.41.22/32; migzm773 selbst: 164.14.222.173/32 und 127.0.0.1/32 |
 | Dienstwurzel | /home/dwh/artsdwh/.local/dwh-https-8443 |
@@ -867,10 +868,10 @@ flowchart TD
 
 | Qual-Tlog-Konfiguration auf migzm922 | Pfad / Einstellung |
 | --- | --- |
-| Öffentlicher Webservice | https://wsdwhq.migros.net:8080/wsq-tlog-v4/getKundenBon |
+| Öffentlicher Webservice | <https://wsdwhq.migros.net:8080/wsq-tlog-v4/getKundenBon> |
 | Runtime-Environment | /opt/dwh/etc/tlog/qual-backend.env · admindwh:mdd / 0600 |
 | Systemd-Anbindung | /etc/systemd/system/dwh-tomcat-main.service.d/tlog-https.conf · root:root / 0644; EnvironmentFile für die Runtime-Datei |
-| Backend-Property | tlog.backend.endpoint=https://migzm773.dc.migros.ch:8443/DocumentService2009 |
+| Backend-Property | tlog.backend.endpoint=<https://migzm773.dc.migros.ch:8443/DocumentService2009> |
 | Java-Truststore | /opt/dwh/etc/tlog/tls/qual-migzm773-20261202/truststore.p12 · PKCS12 · admindwh:mdd / 0600 |
 | Öffentliches Serverzertifikat | /opt/dwh/etc/tlog/tls/qual-migzm773-20261202/migzm773.pem |
 | Erhaltene Java-Vertrauensanker | 123 bisherige Zertifikate plus migzm773; insgesamt 124 |
@@ -927,7 +928,7 @@ KUF nutzt den Kalender in resources/js/kalender.js und resources/css/kalender.cs
 | Mailweg / Einstellung | slapp053 | slapp072 | migzm922 |
 | --- | --- | --- | --- |
 | CUNB-PIN-Mail | SMTP AUTH + obligatorisches STARTTLS / 587 | SMTP AUTH + obligatorisches STARTTLS / 587 | SMTP AUTH + obligatorisches STARTTLS / 587 |
-| CUNB-Relay / Absender | smtp.migros.net:587 / support.cccrm@mgb.ch | smtp.migros.net:587 / support.cccrm@mgb.ch | smtp.migros.net:587 / support.cccrm@mgb.ch |
+| CUNB-Relay / Absender | smtp.migros.net:587 / <support.cccrm@mgb.ch> | smtp.migros.net:587 / <support.cccrm@mgb.ch> | smtp.migros.net:587 / <support.cccrm@mgb.ch> |
 | CUNB-Credentials | /opt/dwh/etc/cunb/config.json | /opt/dwh/etc/cunb/config.json | /opt/dwh/etc/cunb/config.json |
 | CUNB-CA | /opt/dwh/etc/cunb/smtp-ca-bundle.pem | /opt/dwh/etc/cunb/smtp-ca-bundle.pem | /opt/dwh/etc/cunb/smtp-ca-bundle.pem |
 | relayhost | smtp.migros.net:587 | smtp.migros.net:587 | mxswitch.mgb.ch |
@@ -1100,27 +1101,27 @@ Die folgende öffentliche Produktionsprüfung vom 9. November 2026, 11:25 MEZ, v
 
 | Produktion: geprüfter Endpoint | Ergebnis | Bedeutung |
 | --- | --- | --- |
-| https://webdwh.migros.net/isalive | HTTP 200 | Einstieg / Healthcheck erreichbar; getData ohne Parameter prüft keine Auswertung |
-| https://webdwh.migros.net/zmv/ | HTTP 200 | Einstieg / Healthcheck erreichbar; getData ohne Parameter prüft keine Auswertung |
-| https://webdwh.migros.net/nab/ | HTTP 200 | Einstieg / Healthcheck erreichbar; getData ohne Parameter prüft keine Auswertung |
-| https://webdwh.migros.net/KUF/login.jsf | HTTP 200 | Einstieg / Healthcheck erreichbar; getData ohne Parameter prüft keine Auswertung |
-| https://webdwh.migros.net/cunb/ | HTTP 200 | Einstieg / Healthcheck erreichbar; getData ohne Parameter prüft keine Auswertung |
-| https://webdwh.migros.net/com/ws/getData.php | HTTP 200 | Einstieg / Healthcheck erreichbar; getData ohne Parameter prüft keine Auswertung |
-| https://wsdwh.migros.net:8080/isalive/ | HTTP 200 | Einstieg / Healthcheck erreichbar; getData ohne Parameter prüft keine Auswertung |
-| https://wsdwh.migros.net:8080/ws-tlog-v4/getKundenBon | HTTP 400 | Erwartete Parameterprüfung |
+| <https://webdwh.migros.net/isalive> | HTTP 200 | Einstieg / Healthcheck erreichbar; getData ohne Parameter prüft keine Auswertung |
+| <https://webdwh.migros.net/zmv/> | HTTP 200 | Einstieg / Healthcheck erreichbar; getData ohne Parameter prüft keine Auswertung |
+| <https://webdwh.migros.net/nab/> | HTTP 200 | Einstieg / Healthcheck erreichbar; getData ohne Parameter prüft keine Auswertung |
+| <https://webdwh.migros.net/KUF/login.jsf> | HTTP 200 | Einstieg / Healthcheck erreichbar; getData ohne Parameter prüft keine Auswertung |
+| <https://webdwh.migros.net/cunb/> | HTTP 200 | Einstieg / Healthcheck erreichbar; getData ohne Parameter prüft keine Auswertung |
+| <https://webdwh.migros.net/com/ws/getData.php> | HTTP 200 | Einstieg / Healthcheck erreichbar; getData ohne Parameter prüft keine Auswertung |
+| <https://wsdwh.migros.net:8080/isalive/> | HTTP 200 | Einstieg / Healthcheck erreichbar; getData ohne Parameter prüft keine Auswertung |
+| <https://wsdwh.migros.net:8080/ws-tlog-v4/getKundenBon> | HTTP 400 | Erwartete Parameterprüfung |
 
 Zusätzliche öffentliche Tlog-Prüfung vom 10. November 2026: beide F5-Frontends mit gültiger Zertifikatsprüfung; ohne Zugangsdaten oder fachliche Parameter. Die Apache-Konfigurationen auf beiden Slapps stimmen nach Normalisierung der jeweiligen Server-IP überein.
 
 | Produktion: Kontextprüfung | Ergebnis |
 | --- | --- |
-| https://wsdwh.migros.net:8080/ws-tlog-v4 | HTTP 302 |
-| https://wsdwh.migros.net:8080/ws-tlog-v4/ | HTTP 404 |
-| https://wsdwh.migros.net:8080/ws-tlog-v4/getKundenBon | HTTP 400 |
-| https://wsdwh.migros.net:8080/isalive/ | HTTP 200 |
-| https://webdwh.migros.net/ws-tlog-v4 | HTTP 302 |
-| https://webdwh.migros.net/ws-tlog-v4/ | HTTP 404 |
-| https://webdwh.migros.net/ws-tlog-v4/getKundenBon | HTTP 400 |
-| https://webdwh.migros.net/isalive/ | HTTP 200 |
+| <https://wsdwh.migros.net:8080/ws-tlog-v4> | HTTP 302 |
+| <https://wsdwh.migros.net:8080/ws-tlog-v4/> | HTTP 404 |
+| <https://wsdwh.migros.net:8080/ws-tlog-v4/getKundenBon> | HTTP 400 |
+| <https://wsdwh.migros.net:8080/isalive/> | HTTP 200 |
+| <https://webdwh.migros.net/ws-tlog-v4> | HTTP 302 |
+| <https://webdwh.migros.net/ws-tlog-v4/> | HTTP 404 |
+| <https://webdwh.migros.net/ws-tlog-v4/getKundenBon> | HTTP 400 |
+| <https://webdwh.migros.net/isalive/> | HTTP 200 |
 
 KUF ist fachlich getestet und im regulären Status-0-Betrieb; die Passwortkonvertierung ist abgeschlossen. CUNB-PIN und Buchung wurden auf beiden Slapps bestätigt. NAB/ZMV sind auf slapp053 fachlich abgenommen; auf slapp072 wurden die Funktionen als soweit in Ordnung bestätigt. Der zusätzlich angekündigte Sonderzeichen-Nachtest auf slapp072 ist noch nicht ausdrücklich abgeschlossen. Für diese Dokumentaktualisierung wurden keine neuen Buchungen, DB-Schreibtests oder Mailtests ausgelöst.
 
@@ -1132,14 +1133,14 @@ Qual-HTTPS auf 2311/2280 ist lokal mit geprüftem Zertifikat erreichbar; TLS 1.2
 
 | Qual: öffentlicher Endpoint | Aktuelle Antwort |
 | --- | --- |
-| https://wsdwhq.migros.net:8080/wsq-tlog-v4 | HTTP 302 |
-| https://wsdwhq.migros.net:8080/wsq-tlog-v4/ | HTTP 404 |
-| https://wsdwhq.migros.net:8080/wsq-tlog-v4/getKundenBon | HTTP 400 |
-| https://wsdwhq.migros.net:8080/isalive/ | HTTP 200 |
-| https://webdwhq.migros.net/wsq-tlog-v4 | HTTP 302 |
-| https://webdwhq.migros.net/wsq-tlog-v4/ | HTTP 404 |
-| https://webdwhq.migros.net/wsq-tlog-v4/getKundenBon | HTTP 400 |
-| https://webdwhq.migros.net/isalive/ | HTTP 200 |
+| <https://wsdwhq.migros.net:8080/wsq-tlog-v4> | HTTP 302 |
+| <https://wsdwhq.migros.net:8080/wsq-tlog-v4/> | HTTP 404 |
+| <https://wsdwhq.migros.net:8080/wsq-tlog-v4/getKundenBon> | HTTP 400 |
+| <https://wsdwhq.migros.net:8080/isalive/> | HTTP 200 |
+| <https://webdwhq.migros.net/wsq-tlog-v4> | HTTP 302 |
+| <https://webdwhq.migros.net/wsq-tlog-v4/> | HTTP 404 |
+| <https://webdwhq.migros.net/wsq-tlog-v4/getKundenBon> | HTTP 400 |
+| <https://webdwhq.migros.net/isalive/> | HTTP 200 |
 
 | Qual: noch zu vervollständigen | Konkreter Abschluss |
 | --- | --- |
